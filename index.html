@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark">
+<title>Pattern Recognition | Study Hub</title>
+<style>
+:root{color-scheme:dark;--bg:#0b101a;--panel:#131b29;--panel2:#192335;--line:#2b374b;--text:#e8edf6;--muted:#a3b0c5;--blue:#94baff;--green:#75dfb0;--red:#ffa0a9;--amber:#f2c982}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}header{border-bottom:1px solid var(--line);background:#0e1521}.top{max-width:1080px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.02em}.logo{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:#101a2b;background:var(--blue);font-size:14px;font-weight:850}nav{display:flex;gap:6px;flex-wrap:wrap}nav button{border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;font-size:14px}nav button[aria-current=page]{background:var(--panel2);color:var(--blue)}main{max-width:1080px;margin:auto;padding:38px 24px 64px}.eyebrow{font-size:12px;color:var(--blue);font-weight:750;text-transform:uppercase;letter-spacing:.14em}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.045em;margin-bottom:16px}h2{font-size:24px;line-height:1.3;letter-spacing:-.025em}h3{font-size:18px;line-height:1.45}p{color:var(--muted)}.hero{padding:32px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#17263d,#131b29 70%);margin-bottom:22px}.hero p{max-width:650px}.stats,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat,.panel,.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.stat strong{display:block;font-size:28px;line-height:1.2;letter-spacing:-.04em}.stat span,.small{font-size:13px;color:var(--muted)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);color:var(--text);padding:10px 16px;font-weight:650;text-decoration:none}.btn.primary{background:var(--blue);border-color:var(--blue);color:#101a2b}.btn:hover:not(:disabled){filter:brightness(1.12)}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.section{margin-top:28px}.tiles .tile{display:flex;flex-direction:column;align-items:flex-start}.tile p{flex:1}.tile h3{margin:8px 0}.tag{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em}.notice{font-size:13px;border-left:3px solid var(--amber);padding:8px 12px;color:var(--muted);background:#1c202b;margin:18px 0}.field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:150px}.fields{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0}input,select{border:1px solid var(--line);background:#0e1521;color:var(--text);border-radius:8px;padding:11px 12px;width:100%}.exam-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}.exam-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.progress{height:7px;background:#263247;border-radius:999px;overflow:hidden;margin:12px 0 20px}.progress>span{display:block;height:100%;background:var(--blue);transition:width .2s}.question{font-size:clamp(18px,2.7vw,24px);line-height:1.45;letter-spacing:-.02em;margin:12px 0 20px}.choice{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin:9px 0;cursor:pointer;background:#0f1724;color:var(--text)}.choice:has(input:checked){border-color:var(--blue);background:#1d304d}.choice input{width:18px;height:18px;flex-shrink:0;margin:4px 0 0;accent-color:var(--blue)}.choice span{overflow-wrap:anywhere}.letters{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 18px}.letters button{border:1px solid var(--line);border-radius:7px;min-height:38px;background:#0e1521;color:var(--muted);font-size:13px}.letters button.done{background:#233c58;color:#c4dcff;border-color:#45658e}.letters button.current{outline:2px solid var(--blue);outline-offset:1px}.between{justify-content:space-between}.timer{font-variant-numeric:tabular-nums;font-weight:750;color:var(--blue)}.timer.urgent{color:var(--red)}.result-score{font-size:clamp(38px,8vw,70px);font-weight:800;line-height:1.1;letter-spacing:-.05em;color:var(--blue)}.correct{color:var(--green)}.wrong{color:var(--red)}.bank-item{margin:12px 0;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.bank-item h3{margin:7px 0 12px}.bank-item ol{padding-left:25px;margin:0 0 10px}.bank-item li{padding:3px 6px;color:var(--muted)}.bank-item li.right{color:var(--green);font-weight:650}.bank-item li.missed{color:var(--red)}details{border-top:1px solid var(--line);padding-top:10px}summary{cursor:pointer;color:var(--blue);font-weight:650}details p{margin:10px 0 0}.revision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.revision-grid .panel h3{margin-bottom:8px}.revision-grid p{margin:0}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0}.flow span{background:var(--panel2);border:1px solid var(--line);padding:6px 10px;border-radius:6px;font-size:13px}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--blue)}footer{max-width:1080px;margin:auto;padding:20px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:720px){main{padding:24px 14px 44px}.top{padding:12px 14px}.hero{padding:22px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.tiles,.revision-grid,.exam-layout{grid-template-columns:1fr}.exam-layout aside{order:2}.letters{grid-template-columns:repeat(9,1fr)}.panel{padding:16px}nav button{padding:7px 9px}.brand{font-size:15px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><span class="logo" aria-hidden="true">PR</span>Pattern Recognition <span class="small">/ Study Hub</span></div><nav aria-label="Main navigation"><button data-view="home" aria-current="page">Home</button><button data-view="exam">Exam</button><button data-view="bank">Test bank</button><button data-view="revision">Revision</button></nav></div></header>
+<main>
+<section id="home" class="view"><div class="hero"><div class="eyebrow">Chapters 1–3 · Student practice</div><h1>Study. Practice. Improve.</h1><p>Prepare for Pattern Recognition with the original 51 multiple-choice questions, a self-graded exam, explained answers and a quick revision guide.</p><div class="actions"><button class="btn primary" data-go="exam">Start practicing →</button><button class="btn" data-go="bank">Browse test bank</button></div></div><div class="stats"><div class="stat"><strong>51</strong><span>Original questions</span></div><div class="stat"><strong>3</strong><span>Chapters</span></div><div class="stat"><strong>1</strong><span>Point per question</span></div></div><h2 class="section">Choose a chapter</h2><div class="tiles" id="chapterTiles"></div><div class="section panel"><h2>Before the exam</h2><p>Review the important concepts, pipeline stages, learning types, evaluation and common mistakes.</p><button class="btn" data-go="revision">Open quick revision →</button></div></section>
+<section id="exam" class="view" hidden><div id="setup"><div class="eyebrow">Practice exam</div><h1>Test your knowledge</h1><div class="panel"><h2>Exam settings</h2><p>Choose a chapter or take the full exam. Answers remain hidden in the exam until you submit.</p><div class="fields"><label class="field">Question scope<select id="scope"><option value="all">All chapters · 51 questions</option><option value="1">Chapter 1 · 15 questions</option><option value="2">Chapter 2 · 18 questions</option><option value="3">Chapter 3 · 18 questions</option></select></label><label class="field">Time limit<select id="duration"><option value="0">Untimed</option><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label><label class="field">Question order<select id="order"><option value="original">Original order</option><option value="shuffle">Shuffled questions</option></select></label></div><button id="start" class="btn primary">Start exam →</button><div id="lastAttempt" class="small section"></div></div></div><div id="attempt" hidden><div class="exam-top"><div><div class="eyebrow">Exam in progress</div><h2 id="examTitle" style="margin:4px 0">Practice exam</h2></div><span id="clock" class="timer" role="timer"></span></div><div id="progressText" class="small" aria-live="polite"></div><div class="progress" aria-hidden="true"><span id="progressBar"></span></div><div class="exam-layout"><div class="panel"><div class="small" id="questionMeta"></div><h2 class="question" id="questionText" tabindex="-1"></h2><fieldset id="choices" style="border:0;padding:0;margin:0"><legend class="sr-only">Select one answer</legend></fieldset><div class="actions between section"><button class="btn" id="prev">← Previous</button><button class="btn" id="clear">Clear answer</button><button class="btn primary" id="next">Next →</button></div></div><aside class="panel"><h3 style="margin-bottom:0">Question navigator</h3><div class="small">Blue = answered</div><div class="letters" id="navigator"></div><button class="btn primary" style="width:100%" id="submit">Submit exam</button><div class="small" style="margin-top:10px">Unanswered questions receive 0 points.</div></aside></div></div><div id="results" hidden></div></section>
+<section id="bank" class="view" hidden><div class="eyebrow">51 original questions</div><h1>Test bank</h1><p>Search the original questions, filter by chapter, and reveal the suggested answer with a short explanation.</p><div class="notice">The supplied PDF does not include an official answer key. The answers and explanations here are suggested study solutions, not instructor-verified answers.</div><div class="fields"><label class="field">Search questions<input id="search" type="search" placeholder="e.g. overfitting, Iris, loss"></label><label class="field">Chapter<select id="filter"><option value="all">All chapters</option><option value="1">Chapter 1</option><option value="2">Chapter 2</option><option value="3">Chapter 3</option></select></label></div><div class="actions"><button class="btn" id="revealAll">Reveal all answers</button><button class="btn" id="hideAll">Hide all answers</button><span id="bankCount" class="small" aria-live="polite"></span></div><div id="bankList"></div><div class="section panel"><h2>Finished reviewing?</h2><button class="btn primary" data-go="revision">Quick revision →</button></div></section>
+<section id="revision" class="view" hidden><div class="eyebrow">Final review · Chapters 1–3</div><h1>Quick revision</h1><p>Focus on the concepts tested in the question bank. This guide summarizes those concepts rather than reproducing the full lectures.</p>
+<h2 class="section">01 / Overview</h2><div class="panel"><h3>The pattern-recognition pipeline</h3><div class="flow"><span>Collect data</span> → <span>Preprocess</span> → <span>Extract features</span> → <span>Learn / model</span> → <span>Predict</span> → <span>Evaluate</span></div><p>Evaluation may send us back to earlier stages. Representation converts raw observations into usable features; feature scaling matters for distance-based methods.</p></div><div class="revision-grid section"><div class="panel"><h3>Recognition vs. decision</h3><p>Recognition estimates what an observation represents. A decision chooses an action based on that estimate and the task's goals.</p></div><div class="panel"><h3>Generalization & evaluation</h3><p>Good performance on new cases matters more than memorizing training examples. Noise, overlapping classes and incorrect labels can cause error. Choose metrics according to the task and error costs.</p></div><div class="panel"><h3>Before modeling</h3><p>Check which measurements are available at prediction time. Recognition can use rules or learning from examples.</p></div><div class="panel"><h3>Responsible use</h3><p>Communicate uncertainty and limitations; keep human oversight where consequences warrant it.</p></div></div>
+<h2 class="section">02 / Introduction to Pattern Recognition</h2><div class="panel table-wrap"><h3>Know the task types</h3><table><thead><tr><th>Task</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>Binary classification</td><td>Two possible classes</td><td>Spam or not spam</td></tr><tr><td>Multiclass classification</td><td>One of several classes</td><td>Apple, orange or pear</td></tr><tr><td>Multilabel classification</td><td>Several labels at once</td><td>Person, bicycle and traffic sign</td></tr><tr><td>Regression</td><td>Predict a number</td><td>Hours until failure</td></tr><tr><td>Clustering</td><td>Groups without supplied labels</td><td>Customer segments</td></tr></tbody></table></div><div class="revision-grid section"><div class="panel"><h3>Features vs. labels</h3><p>Features are measurable inputs (word frequency); labels are target answers (spam/not spam). Avoid features unavailable at prediction time.</p></div><div class="panel"><h3>Facts, rules & inference</h3><p>Facts describe known information. Rules describe what follows. Inference derives new conclusions. A semantic network represents links such as canary → is-a → bird.</p></div><div class="panel"><h3>Knowledge-based reasoning</h3><p>Explicit rules can make reasoning traceable, but performance depends on encoded knowledge. Clusters are not guaranteed to match natural classes.</p></div><div class="panel"><h3>Biometrics, thresholds & Iris</h3><p>Verification checks a claimed identity; identification searches for a matching identity. Thresholds should account for error costs. Iris has four measurements and three species, with some overlap.</p></div></div>
+<h2 class="section">03 / Learning</h2><div class="revision-grid"><div class="panel"><h3>Learning & loss</h3><p>Learning adjusts a model using examples or feedback. For y = ax + b, learning estimates a and b. Loss measures how poorly predictions match targets.</p></div><div class="panel"><h3>Learning types</h3><p>Supervised: input-target pairs. Unsupervised: no supplied targets; results need validation. Semi-supervised: few labeled and many unlabeled cases.</p></div><div class="panel"><h3>Underfitting vs. overfitting</h3><p>Underfitting: poor training and test performance. Overfitting: strong training performance but poor unseen performance. A widening training–validation gap suggests overfitting.</p></div><div class="panel"><h3>Bias, variance & complexity</h3><p>High variance means fitted results change greatly with the training sample. Prefer the simplest model that meets the task's needs. Regularization, validation and representative data help reduce overfitting.</p></div></div><div class="panel section table-wrap"><h3>Training, validation and test data</h3><table><thead><tr><th>Dataset</th><th>Purpose</th></tr></thead><tbody><tr><td>Training</td><td>Fit model parameters</td></tr><tr><td>Validation</td><td>Compare designs and tune settings</td></tr><tr><td>Test</td><td>Final assessment on untouched data</td></tr></tbody></table><p style="margin-top:12px">Repeatedly tuning against the test set turns it into validation data. In cross-validation, each fold is held out once and results are averaged. Use grouped or time-aware splits for dependent observations.</p></div><div class="panel section"><h3>Data leakage: a key exam trap</h3><p>Split data before fitting data-dependent preprocessing. Fit transformations on training data only and apply the learned transformations to validation/test data. Do not use information unavailable at prediction time.</p><div class="flow"><span>Split data</span> → <span>Fit on training</span> → <span>Transform held-out data</span> → <span>Evaluate</span></div></div><div class="panel section"><h2>Ready to practice?</h2><button class="btn primary" data-go="exam">Take the exam →</button> <button class="btn" data-go="bank">Review the bank</button></div></section>
+</main><footer>Pattern Recognition Study Hub · Based on the supplied 51-question PDF · Practice resource, not an official examination.</footer>
+<script id="question-data" type="application/json">[
+  {
+    "id": 1,
+    "chapter": 1,
+    "question": "Which statement best describes pattern recognition?",
+    "options": [
+      "Storing every observation exactly as it was collected",
+      "Designing the physical sensors that collect data",
+      "Turning measured observations into useful interpretations or decisions",
+      "Writing hand-made rules that never use any data"
+    ],
+    "answer": "C",
+    "explanation": "Pattern recognition turns observations into meaningful interpretations or decisions."
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "question": "Which pipeline stage converts raw observations into usable variables?",
+    "options": [
+      "Evaluation",
+      "Monitoring after deployment",
+      "Collecting observations",
+      "Representation"
+    ],
+    "answer": "D",
+    "explanation": "Representation converts raw measurements into usable variables or features."
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "question": "Why is the pattern-recognition pipeline described as iterative?",
+    "options": [
+      "Every stage must be run exactly twice",
+      "Evaluation may reveal problems that send us back to earlier stages",
+      "The model is retrained automatically every day",
+      "Data is collected only after evaluation"
+    ],
+    "answer": "B",
+    "explanation": "Evaluation can expose problems in earlier stages, so the pipeline is iterative."
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "question": "What is the difference between recognition and decision?",
+    "options": [
+      "Recognition estimates what an observation represents; a decision chooses an action using that estimate and the task's goals",
+      "They are two names for the same step",
+      "Recognition chooses the action; a decision estimates the class",
+      "Decisions are made before any data is observed"
+    ],
+    "answer": "A",
+    "explanation": "Recognition estimates meaning; decision-making chooses an action based on the estimate and goals."
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "question": "What risk is described when features are poorly scaled?",
+    "options": [
+      "A feature with large numeric values can dominate a distance calculation",
+      "The model will always underfit",
+      "The labels become unavailable at prediction time",
+      "The test set automatically becomes the training set"
+    ],
+    "answer": "A",
+    "explanation": "Large-scale features can dominate distance measures unless scaling is handled appropriately."
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "question": "Which task estimates a numerical quantity?",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Anomaly labeling",
+      "Regression"
+    ],
+    "answer": "D",
+    "explanation": "Regression predicts a numerical quantity."
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "question": "Organizing observations into groups without supplied class labels is called:",
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "Supervised labeling"
+    ],
+    "answer": "C",
+    "explanation": "Clustering groups observations without supplied class labels."
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "question": "Which statement about machine learning in recognition systems is correct?",
+    "options": [
+      "Every recognition system must be trained on labeled data",
+      "Not every recognition system must learn from data; rules may also be used",
+      "Rule-based systems cannot be called recognition systems",
+      "Machine learning replaces the need for any evaluation"
+    ],
+    "answer": "B",
+    "explanation": "Recognition can use explicit rules as well as learning from examples."
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "question": "Why is a separate test set useful?",
+    "options": [
+      "It estimates performance on data not used to fit the model",
+      "It makes the training error smaller",
+      "It increases the number of model parameters",
+      "It removes noise from the measurements"
+    ],
+    "answer": "A",
+    "explanation": "A separate test set measures performance on examples not used to fit the model."
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "question": "What does generalization mean?",
+    "options": [
+      "Reaching zero error on the training set",
+      "Performing well on new cases from the intended setting, not just on training examples",
+      "Using the same examples for training and testing",
+      "Applying one model to every possible task"
+    ],
+    "answer": "B",
+    "explanation": "Generalization means performing well on new cases from the intended setting."
+  },
+  {
+    "id": 11,
+    "chapter": 1,
+    "question": "Which is NOT given as a reason that error is unavoidable?",
+    "options": [
+      "Measurements may be noisy or incomplete",
+      "Classes may overlap in feature space",
+      "Computers cannot process numerical data",
+      "Labels can contain mistakes"
+    ],
+    "answer": "C",
+    "explanation": "Computers can process numerical data; noise, class overlap and incorrect labels are genuine difficulties."
+  },
+  {
+    "id": 12,
+    "chapter": 1,
+    "question": "A system uses mass, color, and width to predict apple, orange, or pear. This is:",
+    "options": [
+      "Regression",
+      "Clustering",
+      "Binary classification",
+      "Multiclass classification"
+    ],
+    "answer": "D",
+    "explanation": "Apple, orange and pear are three mutually exclusive categories: multiclass classification."
+  },
+  {
+    "id": 13,
+    "chapter": 1,
+    "question": "Which question should be asked BEFORE modeling?",
+    "options": [
+      "Which algorithm has the longest name?",
+      "How can the test set be used for tuning?",
+      "How many slides will the report need?",
+      "Which measurements will be available at prediction time?"
+    ],
+    "answer": "D",
+    "explanation": "Features must be obtainable when a prediction is actually made."
+  },
+  {
+    "id": 14,
+    "chapter": 1,
+    "question": "Which practice is part of good evaluation?",
+    "options": [
+      "Reporting only one overall score without inspecting mistakes",
+      "Testing on the same data used for fitting",
+      "Choosing metrics that match the task and the cost of errors",
+      "Ignoring performance differences across groups"
+    ],
+    "answer": "C",
+    "explanation": "Evaluation metrics should reflect the task and the consequences of mistakes."
+  },
+  {
+    "id": 15,
+    "chapter": 1,
+    "question": "Which is part of responsible use of recognition systems?",
+    "options": [
+      "Communicating uncertainty and keeping human oversight where consequences warrant it",
+      "Hiding limitations to build user trust",
+      "Collecting as much personal data as possible",
+      "Removing human review in high-stakes applications"
+    ],
+    "answer": "A",
+    "explanation": "Responsible use includes communicating uncertainty and retaining human oversight when needed."
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "question": "Pattern recognition is best defined as:",
+    "options": [
+      "Deleting noisy data from a dataset",
+      "Finding meaningful regularities in data and using them to identify, classify, or interpret patterns",
+      "Storing facts in a database without any model",
+      "Choosing a programming language for a project"
+    ],
+    "answer": "B",
+    "explanation": "Pattern recognition finds meaningful regularities and uses them to interpret or classify data."
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "question": "Which is the correct order of the typical pipeline?",
+    "options": [
+      "Collect data, extract features, preprocess, predict, learn/model, evaluate",
+      "Preprocess, collect data, learn/model, extract features, evaluate, predict",
+      "Collect data, preprocess, extract features, learn/model, predict, evaluate",
+      "Learn/model, collect data, predict, preprocess, extract features, evaluate"
+    ],
+    "answer": "C",
+    "explanation": "The typical order is collection, preprocessing, feature extraction, learning/modeling, prediction and evaluation."
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "question": "Estimating tomorrow's temperature is an example of:",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Knowledge inference",
+      "Regression"
+    ],
+    "answer": "D",
+    "explanation": "Temperature is a numeric value, so this is regression."
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "question": "Discovering customer segments without preassigned labels is an example of:",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Regression",
+      "Verification"
+    ],
+    "answer": "B",
+    "explanation": "Grouping customers without supplied labels is clustering."
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "question": "In supervised training, a label is:",
+    "options": [
+      "The correct target answer supplied during training",
+      "A measurable input used to make a prediction",
+      "A rule that maps inputs to outputs",
+      "A group discovered automatically by a method"
+    ],
+    "answer": "A",
+    "explanation": "A label is the target supplied during supervised training."
+  },
+  {
+    "id": 21,
+    "chapter": 2,
+    "question": "For an email spam filter, which is the best example of a FEATURE?",
+    "options": [
+      "The label 'spam'",
+      "The label 'not spam'",
+      "Word frequency in the message",
+      "The decision to move mail to a folder"
+    ],
+    "answer": "C",
+    "explanation": "Word frequency is an input measurement; spam/not spam is a target label."
+  },
+  {
+    "id": 22,
+    "chapter": 2,
+    "question": "Why should you avoid using information that is not available at prediction time?",
+    "options": [
+      "It makes the feature vector longer than allowed",
+      "The model would depend on inputs it will not have when it is actually used",
+      "It converts regression into clustering",
+      "It guarantees overfitting in every case"
+    ],
+    "answer": "B",
+    "explanation": "A model must not rely on inputs that will be unavailable during actual prediction."
+  },
+  {
+    "id": 23,
+    "chapter": 2,
+    "question": "Which pair correctly describes facts and rules?",
+    "options": [
+      "Facts describe what is known; rules describe relationships or what follows from facts",
+      "Facts are always probabilities; rules are always labels",
+      "Facts are learned from images; rules are only for text",
+      "Facts and rules are identical in logic"
+    ],
+    "answer": "A",
+    "explanation": "Facts describe known information; rules specify relationships or conclusions that follow."
+  },
+  {
+    "id": 24,
+    "chapter": 2,
+    "question": "The statement 'canary -> is-a -> bird' is an example of which representation?",
+    "options": [
+      "IF-THEN rule",
+      "Feature vector",
+      "Confusion matrix",
+      "Semantic network"
+    ],
+    "answer": "D",
+    "explanation": "A semantic network represents concepts and relationships, such as an is-a link."
+  },
+  {
+    "id": 25,
+    "chapter": 2,
+    "question": "'IF fever AND cough THEN consider respiratory infection' is an example of:",
+    "options": [
+      "An ontology",
+      "A cluster",
+      "A label",
+      "A rule"
+    ],
+    "answer": "D",
+    "explanation": "The IF–THEN statement explicitly specifies a rule."
+  },
+  {
+    "id": 26,
+    "chapter": 2,
+    "question": "What does inference do?",
+    "options": [
+      "Collects raw data from sensors",
+      "Derives conclusions that were not explicitly stored, using facts and rules",
+      "Removes noise from measurements",
+      "Splits data into training and test sets"
+    ],
+    "answer": "B",
+    "explanation": "Inference uses facts and rules to derive conclusions not explicitly stored."
+  },
+  {
+    "id": 27,
+    "chapter": 2,
+    "question": "Compared with learning from examples, knowledge-based reasoning:",
+    "options": [
+      "Can make reasoning steps traceable but depends on the quality of the encoded knowledge",
+      "Always handles noisy data better",
+      "Cannot use explicit rules",
+      "Always outputs probabilities"
+    ],
+    "answer": "A",
+    "explanation": "Knowledge-based reasoning can be traceable, but its quality depends on the encoded knowledge."
+  },
+  {
+    "id": 28,
+    "chapter": 2,
+    "question": "A task where one image may contain a person, a bicycle AND a traffic sign at the same time is:",
+    "options": [
+      "Multiclass classification",
+      "Binary classification",
+      "Multilabel classification",
+      "Regression"
+    ],
+    "answer": "C",
+    "explanation": "Multilabel classification allows several labels to apply simultaneously to one observation."
+  },
+  {
+    "id": 29,
+    "chapter": 2,
+    "question": "Predicting WHETHER a machine fails vs. predicting HOURS until failure are, respectively:",
+    "options": [
+      "Classification and regression",
+      "Regression and classification",
+      "Clustering and regression",
+      "Classification and clustering"
+    ],
+    "answer": "A",
+    "explanation": "Whether a machine fails is a categorical target; hours until failure is numerical."
+  },
+  {
+    "id": 30,
+    "chapter": 2,
+    "question": "In binary classification, the threshold choice should depend on:",
+    "options": [
+      "The number of slides in the lecture",
+      "The color of the plotted classes",
+      "Only the training set size",
+      "The cost of different types of errors"
+    ],
+    "answer": "D",
+    "explanation": "The decision threshold should account for the costs of different types of errors."
+  },
+  {
+    "id": 31,
+    "chapter": 2,
+    "question": "In biometrics, VERIFICATION asks:",
+    "options": [
+      "Which enrolled identity, if any, matches this sample?",
+      "Is this person the claimed identity?",
+      "How many clusters are in the population?",
+      "What numeric value should be predicted for this person?"
+    ],
+    "answer": "B",
+    "explanation": "Verification checks a claimed identity; identification searches among enrolled identities."
+  },
+  {
+    "id": 32,
+    "chapter": 2,
+    "question": "About the Iris dataset, which statement is correct?",
+    "options": [
+      "It has three measurements and four species",
+      "The species never overlap, so no errors occur",
+      "Each flower has four measurements and belongs to one of three species, which overlap in some measurements",
+      "It is an unlabeled dataset used only for clustering"
+    ],
+    "answer": "C",
+    "explanation": "Iris has four measurements and three species, with some overlap in measurements."
+  },
+  {
+    "id": 33,
+    "chapter": 2,
+    "question": "Which statement about clusters is correct?",
+    "options": [
+      "Clusters always match the classes a user expects",
+      "Clusters are groups produced by a method and are not guaranteed to be natural classes",
+      "Clusters require known labels during training",
+      "Clusters are the same as class labels"
+    ],
+    "answer": "B",
+    "explanation": "Clusters are method-dependent groups and need not correspond to expected natural classes."
+  },
+  {
+    "id": 34,
+    "chapter": 3,
+    "question": "In this course, learning is best described as:",
+    "options": [
+      "Adjusting a model using examples or feedback",
+      "Memorizing every training example unchanged",
+      "Writing the final rules by hand only",
+      "Removing all noise from the data"
+    ],
+    "answer": "A",
+    "explanation": "Learning adjusts a model using examples or feedback."
+  },
+  {
+    "id": 35,
+    "chapter": 3,
+    "question": "For the line y = ax + b, what does learning estimate?",
+    "options": [
+      "Only the input x",
+      "The test set labels",
+      "The parameters a and b from examples",
+      "The number of features"
+    ],
+    "answer": "C",
+    "explanation": "Learning estimates the slope a and intercept b using examples."
+  },
+  {
+    "id": 36,
+    "chapter": 3,
+    "question": "What does a loss (objective) function measure?",
+    "options": [
+      "How many examples are in the dataset",
+      "How many parameters the model has",
+      "How quickly data can be collected",
+      "How poorly a prediction matches its target"
+    ],
+    "answer": "D",
+    "explanation": "Loss measures how poorly predictions match their targets."
+  },
+  {
+    "id": 37,
+    "chapter": 3,
+    "question": "A very low training loss means:",
+    "options": [
+      "The model will generalize well",
+      "The test error must also be zero",
+      "The model is certainly not overfitting",
+      "It does not guarantee strong future performance"
+    ],
+    "answer": "D",
+    "explanation": "Low training loss alone does not guarantee good performance on future cases."
+  },
+  {
+    "id": 38,
+    "chapter": 3,
+    "question": "In supervised learning, the examples include:",
+    "options": [
+      "Only inputs, with no targets",
+      "Input-target pairs",
+      "Only clusters",
+      "Only test data"
+    ],
+    "answer": "B",
+    "explanation": "Supervised learning uses input-target pairs."
+  },
+  {
+    "id": 39,
+    "chapter": 3,
+    "question": "Which statement about unsupervised learning is correct?",
+    "options": [
+      "Its results require interpretation and validation",
+      "Its discovered patterns are automatically meaningful",
+      "It requires a target label for every example",
+      "It cannot find clusters or unusual points"
+    ],
+    "answer": "A",
+    "explanation": "Unsupervised results must be interpreted and validated; they are not automatically meaningful."
+  },
+  {
+    "id": 40,
+    "chapter": 3,
+    "question": "A setting that combines a small labeled set with many unlabeled cases is called:",
+    "options": [
+      "Fully supervised learning",
+      "Pure regression",
+      "Semi-supervised learning",
+      "Cross-validation"
+    ],
+    "answer": "C",
+    "explanation": "Semi-supervised learning combines a small labeled set with many unlabeled examples."
+  },
+  {
+    "id": 41,
+    "chapter": 3,
+    "question": "A model that is too simple, so training AND test performance are both poor, shows:",
+    "options": [
+      "Overfitting",
+      "Data leakage",
+      "Perfect generalization",
+      "Underfitting"
+    ],
+    "answer": "D",
+    "explanation": "Underfitting occurs when a model is too simple and performs poorly on training and test data."
+  },
+  {
+    "id": 42,
+    "chapter": 3,
+    "question": "A model with strong training performance but weak performance on unseen data shows:",
+    "options": [
+      "Overfitting",
+      "Underfitting",
+      "High bias only",
+      "Clustering"
+    ],
+    "answer": "A",
+    "explanation": "Overfitting means strong training performance but weak generalization."
+  },
+  {
+    "id": 43,
+    "chapter": 3,
+    "question": "Which of the following can help reduce overfitting?",
+    "options": [
+      "Using only the training set to judge the model",
+      "Regularization, validation, and more representative data",
+      "Making the model as flexible as possible",
+      "Removing the test set"
+    ],
+    "answer": "B",
+    "explanation": "Regularization, validation and representative data can help control overfitting."
+  },
+  {
+    "id": 44,
+    "chapter": 3,
+    "question": "In the bias-variance intuition, HIGH VARIANCE means:",
+    "options": [
+      "Model assumptions are too restrictive",
+      "The model never changes when data changes",
+      "Fitted results change greatly with the training sample",
+      "There is no noise in the data"
+    ],
+    "answer": "C",
+    "explanation": "High variance means fitted results are sensitive to changes in the training sample."
+  },
+  {
+    "id": 45,
+    "chapter": 3,
+    "question": "What is the main role of validation data?",
+    "options": [
+      "To fit the model's parameters",
+      "To provide the final, untouched assessment",
+      "To replace the training data",
+      "To compare designs and tune settings"
+    ],
+    "answer": "D",
+    "explanation": "Validation data is used to compare designs and tune settings."
+  },
+  {
+    "id": 46,
+    "chapter": 3,
+    "question": "What happens if you repeatedly tune your model against the test set?",
+    "options": [
+      "The test set becomes a better final assessment",
+      "The test set effectively becomes validation data",
+      "The model's bias is removed",
+      "The training set grows larger"
+    ],
+    "answer": "B",
+    "explanation": "Repeated test-set tuning turns the test set into a validation set, undermining its final assessment role."
+  },
+  {
+    "id": 47,
+    "chapter": 3,
+    "question": "In cross-validation:",
+    "options": [
+      "Each fold takes a turn as the held-out validation fold and results are averaged",
+      "The test set is used to train the model several times",
+      "Only one fold is ever used for training",
+      "Folds are never rotated"
+    ],
+    "answer": "A",
+    "explanation": "Each fold is held out for validation once; the results are averaged."
+  },
+  {
+    "id": 48,
+    "chapter": 3,
+    "question": "When observations are dependent (for example, time-ordered data), you should use:",
+    "options": [
+      "Completely random splits only",
+      "No validation at all",
+      "Grouped or time-aware splits",
+      "Duplicate observations in all folds"
+    ],
+    "answer": "C",
+    "explanation": "Grouped or time-aware splits respect dependence between observations."
+  },
+  {
+    "id": 49,
+    "chapter": 3,
+    "question": "Which is a recommended guideline about model complexity?",
+    "options": [
+      "Prefer the simplest model that meets the task's needs",
+      "Always choose the most complex model available",
+      "Choose complexity for appearance",
+      "Complexity never needs more data"
+    ],
+    "answer": "A",
+    "explanation": "Use the simplest model that adequately meets the task requirements."
+  },
+  {
+    "id": 50,
+    "chapter": 3,
+    "question": "On a learning curve, a widening gap between training and validation performance suggests:",
+    "options": [
+      "Underfitting",
+      "A perfect model",
+      "That validation data are unnecessary",
+      "Overfitting"
+    ],
+    "answer": "D",
+    "explanation": "A widening training–validation performance gap suggests overfitting."
+  },
+  {
+    "id": 51,
+    "chapter": 3,
+    "question": "Which is an example of data leakage?",
+    "options": [
+      "Fitting transformations on training data only",
+      "Preprocessing the data before splitting it into training and test sets",
+      "Keeping the test set separate until the end",
+      "Using only features available at prediction time"
+    ],
+    "answer": "B",
+    "explanation": "Fitting data-dependent preprocessing before splitting can leak information from the test set; fit transformations on training data only."
+  }
+]
+</script>
+<script>
+'use strict';
+const bank=JSON.parse(document.getElementById('question-data').textContent), names=['','Overview','Introduction to Pattern Recognition','Learning'], letters='ABCD';
+const $=id=>document.getElementById(id); const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let session=null, tick=null, reviewMode='all';
+function show(view){if(session?.active&&view!=='exam'){if(!confirm('Leave this exam? Your current attempt will be discarded.'))return false;endTimer();session=null;setupView();}document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==view);document.querySelectorAll('nav button').forEach(b=>b.getAttribute('data-view')===view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));if(view==='bank')renderBank();window.scrollTo(0,0);return true;}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go],[data-view]');if(b)show(b.dataset.go||b.dataset.view);});
+$('chapterTiles').innerHTML=[1,2,3].map(c=>`<div class="tile"><span class="tag">CHAPTER ${c} · ${bank.filter(q=>q.chapter===c).length} QUESTIONS</span><h3>${names[c]}</h3><p>${['','Pipeline, representation and responsible evaluation.','Task types, features, rules and inference.','Loss, generalization and model evaluation.'][c]}</p><button class="btn" data-chapter="${c}">Practice chapter →</button></div>`).join('');
+$('chapterTiles').addEventListener('click',e=>{const b=e.target.closest('[data-chapter]');if(b&&show('exam')){setupView();$('scope').value=b.dataset.chapter;}});
+function setupView(){$('setup').hidden=false;$('attempt').hidden=true;$('results').hidden=true;try{const r=JSON.parse(localStorage.getItem('pr-last-attempt'));$('lastAttempt').textContent=r?`Last attempt on this browser: ${r.score}/${r.total} (${r.percent}%).`:'';}catch{}}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+$('start').onclick=()=>{let scope=$('scope').value,minutes=Number($('duration').value),questions=bank.filter(q=>scope==='all'||q.chapter===Number(scope));if($('order').value==='shuffle')shuffle(questions);session={questions,answers:{},index:0,active:true,deadline:minutes?Date.now()+minutes*60000:null,scope};$('setup').hidden=true;$('results').hidden=true;$('attempt').hidden=false;$('examTitle').textContent=scope==='all'?'All chapters':`Chapter ${scope}: ${names[scope]}`;endTimer();renderQuestion();updateClock();if(session.active&&session.deadline)tick=setInterval(updateClock,250);};
+function endTimer(){if(tick!==null)clearInterval(tick);tick=null;}
+function updateClock(){if(!session?.active)return;let clock=$('clock');if(!session.deadline){clock.textContent='Untimed';clock.classList.remove('urgent');return;}let sec=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));clock.textContent=`${Math.floor(sec/60).toString().padStart(2,'0')}:${(sec%60).toString().padStart(2,'0')}`;clock.classList.toggle('urgent',sec<=60);if(!sec)finish(true);}
+function renderQuestion(focus=false){let s=session,q=s.questions[s.index];$('questionMeta').textContent=`Question ${s.index+1} of ${s.questions.length} · Chapter ${q.chapter} · Original #${q.id}`;$('questionText').textContent=q.question;$('choices').innerHTML='<legend class="sr-only">Select one answer</legend>'+q.options.map((o,i)=>`<label class="choice"><input type="radio" name="answer" value="${letters[i]}" ${s.answers[q.id]===letters[i]?'checked':''}><span><strong>${letters[i]})</strong> ${esc(o)}</span></label>`).join('');$('prev').disabled=s.index===0;$('next').textContent=s.index===s.questions.length-1?'Finish →':'Next →';$('clear').disabled=!s.answers[q.id];renderProgress();if(focus)$('questionText').focus({preventScroll:true});}
+function renderProgress(){let s=session,n=Object.keys(s.answers).length,total=s.questions.length;$('progressText').textContent=`${n} of ${total} answered · ${total-n} remaining`;$('progressBar').style.width=`${n/total*100}%`;$('navigator').innerHTML=s.questions.map((q,i)=>`<button data-index="${i}" class="${s.answers[q.id]?'done ':''}${s.index===i?'current':''}" aria-label="Question ${i+1}${s.answers[q.id]?', answered':', unanswered'}" ${s.index===i?'aria-current="step"':''}>${i+1}</button>`).join('');}
+$('choices').addEventListener('change',e=>{if(session?.active&&e.target.name==='answer'){session.answers[session.questions[session.index].id]=e.target.value;$('clear').disabled=false;renderProgress();}});$('clear').onclick=()=>{delete session.answers[session.questions[session.index].id];renderQuestion();};$('prev').onclick=()=>{if(session.index>0){session.index--;renderQuestion(true);}};$('next').onclick=()=>{if(session.index===session.questions.length-1)requestSubmit();else{session.index++;renderQuestion(true);}};$('navigator').onclick=e=>{let b=e.target.closest('[data-index]');if(b){session.index=Number(b.dataset.index);renderQuestion(true);}};$('submit').onclick=requestSubmit;
+function requestSubmit(){let remaining=session.questions.length-Object.keys(session.answers).length;if(confirm(remaining?`Submit with ${remaining} unanswered question(s)?`:'Submit your exam and view results?'))finish(false);}
+function finish(timedOut){if(!session?.active)return;endTimer();session.active=false;let s=session,total=s.questions.length,answered=Object.keys(s.answers).length,score=s.questions.filter(q=>s.answers[q.id]===q.answer).length,percent=Math.round(score/total*1000)/10;try{localStorage.setItem('pr-last-attempt',JSON.stringify({score,total,percent}));}catch{}$('attempt').hidden=true;$('results').hidden=false;reviewMode='all';$('results').innerHTML=`<div class="hero"><div class="eyebrow">${timedOut?'Time expired · Automatically submitted':'Exam complete'}</div><div class="result-score">${score} / ${total}</div><h2>${percent}% correct</h2><p>${score} correct · ${answered-score} incorrect · ${total-answered} unanswered</p><div class="actions"><button class="btn primary" id="retake">New attempt</button><button class="btn" data-go="revision">Quick revision</button></div></div><div class="panel"><h2>Performance by chapter</h2>${[1,2,3].map(c=>{let qs=s.questions.filter(q=>q.chapter===c);if(!qs.length)return '';let n=qs.filter(q=>s.answers[q.id]===q.answer).length;return `<div class="exam-top"><span>Chapter ${c}: ${names[c]}</span><strong>${n}/${qs.length}</strong></div><div class="progress"><span style="width:${100*n/qs.length}%"></span></div>`}).join('')}</div><h2 class="section">Review your answers</h2><div class="actions"><button class="btn" id="reviewAll">All questions</button><button class="btn" id="reviewWrong">Incorrect & unanswered</button></div><div id="reviewList"></div>`;$('retake').onclick=()=>{session=null;setupView();window.scrollTo(0,0);};$('reviewAll').onclick=()=>{reviewMode='all';renderReview();};$('reviewWrong').onclick=()=>{reviewMode='wrong';renderReview();};renderReview();window.scrollTo(0,0);}
+function item(q,review=false){const chosen=review?session.answers[q.id]:undefined,ok=chosen===q.answer;return `<article class="bank-item"><div class="small">Question ${q.id} · Chapter ${q.chapter}${review?` · <strong class="${ok?'correct':'wrong'}">${ok?'Correct':chosen?'Incorrect':'Unanswered'}</strong>`:''}</div><h3>${esc(q.question)}</h3><ol type="A">${q.options.map((o,i)=>`<li class="${review&&letters[i]===q.answer?'right':review&&letters[i]===chosen&&!ok?'missed':''}">${esc(o)}${review&&letters[i]===q.answer?' — Correct answer':''}${review&&letters[i]===chosen?' — Your choice':''}</li>`).join('')}</ol><details ${review?'open':''}><summary>${review?'Explanation':'Reveal answer & explanation'}</summary><p class="correct"><strong>${q.answer}) ${esc(q.options[letters.indexOf(q.answer)])}</strong></p><p>${esc(q.explanation)}</p></details></article>`;}
+function renderReview(){let qs=session.questions.filter(q=>reviewMode==='all'||session.answers[q.id]!==q.answer);$('reviewList').innerHTML=qs.length?qs.map(q=>item(q,true)).join(''):'<p class="section">No incorrect or unanswered questions.</p>';$('reviewAll').setAttribute('aria-pressed',String(reviewMode==='all'));$('reviewWrong').setAttribute('aria-pressed',String(reviewMode==='wrong'));}
+function renderBank(){let term=$('search').value.trim().toLowerCase(),ch=$('filter').value;let qs=bank.filter(q=>(ch==='all'||q.chapter===Number(ch))&&[q.id,q.question,...q.options,q.explanation].join(' ').toLowerCase().includes(term));$('bankCount').textContent=`${qs.length} of 51 questions`;$('bankList').innerHTML=qs.length?qs.map(q=>item(q)).join(''):'<p class="section">No matching questions. Try another search.</p>';}
+$('search').oninput=renderBank;$('filter').onchange=renderBank;$('revealAll').onclick=()=>document.querySelectorAll('#bankList details').forEach(d=>d.open=true);$('hideAll').onclick=()=>document.querySelectorAll('#bankList details').forEach(d=>d.open=false);
+window.addEventListener('beforeunload',e=>{if(session?.active){e.preventDefault();e.returnValue='';}});setupView();
+</script></body></html>
+
