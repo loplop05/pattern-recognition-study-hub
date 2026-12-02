@@ -1,0 +1,666 @@
+[
+  {
+    "id": 1,
+    "chapter": 1,
+    "question": "Which statement best describes pattern recognition?",
+    "options": [
+      "Storing every observation exactly as it was collected",
+      "Designing the physical sensors that collect data",
+      "Turning measured observations into useful interpretations or decisions",
+      "Writing hand-made rules that never use any data"
+    ],
+    "answer": "C",
+    "explanation": "Pattern recognition turns observations into meaningful interpretations or decisions."
+  },
+  {
+    "id": 2,
+    "chapter": 1,
+    "question": "Which pipeline stage converts raw observations into usable variables?",
+    "options": [
+      "Evaluation",
+      "Monitoring after deployment",
+      "Collecting observations",
+      "Representation"
+    ],
+    "answer": "D",
+    "explanation": "Representation converts raw measurements into usable variables or features."
+  },
+  {
+    "id": 3,
+    "chapter": 1,
+    "question": "Why is the pattern-recognition pipeline described as iterative?",
+    "options": [
+      "Every stage must be run exactly twice",
+      "Evaluation may reveal problems that send us back to earlier stages",
+      "The model is retrained automatically every day",
+      "Data is collected only after evaluation"
+    ],
+    "answer": "B",
+    "explanation": "Evaluation can expose problems in earlier stages, so the pipeline is iterative."
+  },
+  {
+    "id": 4,
+    "chapter": 1,
+    "question": "What is the difference between recognition and decision?",
+    "options": [
+      "Recognition estimates what an observation represents; a decision chooses an action using that estimate and the task's goals",
+      "They are two names for the same step",
+      "Recognition chooses the action; a decision estimates the class",
+      "Decisions are made before any data is observed"
+    ],
+    "answer": "A",
+    "explanation": "Recognition estimates meaning; decision-making chooses an action based on the estimate and goals."
+  },
+  {
+    "id": 5,
+    "chapter": 1,
+    "question": "What risk is described when features are poorly scaled?",
+    "options": [
+      "A feature with large numeric values can dominate a distance calculation",
+      "The model will always underfit",
+      "The labels become unavailable at prediction time",
+      "The test set automatically becomes the training set"
+    ],
+    "answer": "A",
+    "explanation": "Large-scale features can dominate distance measures unless scaling is handled appropriately."
+  },
+  {
+    "id": 6,
+    "chapter": 1,
+    "question": "Which task estimates a numerical quantity?",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Anomaly labeling",
+      "Regression"
+    ],
+    "answer": "D",
+    "explanation": "Regression predicts a numerical quantity."
+  },
+  {
+    "id": 7,
+    "chapter": 1,
+    "question": "Organizing observations into groups without supplied class labels is called:",
+    "options": [
+      "Classification",
+      "Regression",
+      "Clustering",
+      "Supervised labeling"
+    ],
+    "answer": "C",
+    "explanation": "Clustering groups observations without supplied class labels."
+  },
+  {
+    "id": 8,
+    "chapter": 1,
+    "question": "Which statement about machine learning in recognition systems is correct?",
+    "options": [
+      "Every recognition system must be trained on labeled data",
+      "Not every recognition system must learn from data; rules may also be used",
+      "Rule-based systems cannot be called recognition systems",
+      "Machine learning replaces the need for any evaluation"
+    ],
+    "answer": "B",
+    "explanation": "Recognition can use explicit rules as well as learning from examples."
+  },
+  {
+    "id": 9,
+    "chapter": 1,
+    "question": "Why is a separate test set useful?",
+    "options": [
+      "It estimates performance on data not used to fit the model",
+      "It makes the training error smaller",
+      "It increases the number of model parameters",
+      "It removes noise from the measurements"
+    ],
+    "answer": "A",
+    "explanation": "A separate test set measures performance on examples not used to fit the model."
+  },
+  {
+    "id": 10,
+    "chapter": 1,
+    "question": "What does generalization mean?",
+    "options": [
+      "Reaching zero error on the training set",
+      "Performing well on new cases from the intended setting, not just on training examples",
+      "Using the same examples for training and testing",
+      "Applying one model to every possible task"
+    ],
+    "answer": "B",
+    "explanation": "Generalization means performing well on new cases from the intended setting."
+  },
+  {
+    "id": 11,
+    "chapter": 1,
+    "question": "Which is NOT given as a reason that error is unavoidable?",
+    "options": [
+      "Measurements may be noisy or incomplete",
+      "Classes may overlap in feature space",
+      "Computers cannot process numerical data",
+      "Labels can contain mistakes"
+    ],
+    "answer": "C",
+    "explanation": "Computers can process numerical data; noise, class overlap and incorrect labels are genuine difficulties."
+  },
+  {
+    "id": 12,
+    "chapter": 1,
+    "question": "A system uses mass, color, and width to predict apple, orange, or pear. This is:",
+    "options": [
+      "Regression",
+      "Clustering",
+      "Binary classification",
+      "Multiclass classification"
+    ],
+    "answer": "D",
+    "explanation": "Apple, orange and pear are three mutually exclusive categories: multiclass classification."
+  },
+  {
+    "id": 13,
+    "chapter": 1,
+    "question": "Which question should be asked BEFORE modeling?",
+    "options": [
+      "Which algorithm has the longest name?",
+      "How can the test set be used for tuning?",
+      "How many slides will the report need?",
+      "Which measurements will be available at prediction time?"
+    ],
+    "answer": "D",
+    "explanation": "Features must be obtainable when a prediction is actually made."
+  },
+  {
+    "id": 14,
+    "chapter": 1,
+    "question": "Which practice is part of good evaluation?",
+    "options": [
+      "Reporting only one overall score without inspecting mistakes",
+      "Testing on the same data used for fitting",
+      "Choosing metrics that match the task and the cost of errors",
+      "Ignoring performance differences across groups"
+    ],
+    "answer": "C",
+    "explanation": "Evaluation metrics should reflect the task and the consequences of mistakes."
+  },
+  {
+    "id": 15,
+    "chapter": 1,
+    "question": "Which is part of responsible use of recognition systems?",
+    "options": [
+      "Communicating uncertainty and keeping human oversight where consequences warrant it",
+      "Hiding limitations to build user trust",
+      "Collecting as much personal data as possible",
+      "Removing human review in high-stakes applications"
+    ],
+    "answer": "A",
+    "explanation": "Responsible use includes communicating uncertainty and retaining human oversight when needed."
+  },
+  {
+    "id": 16,
+    "chapter": 2,
+    "question": "Pattern recognition is best defined as:",
+    "options": [
+      "Deleting noisy data from a dataset",
+      "Finding meaningful regularities in data and using them to identify, classify, or interpret patterns",
+      "Storing facts in a database without any model",
+      "Choosing a programming language for a project"
+    ],
+    "answer": "B",
+    "explanation": "Pattern recognition finds meaningful regularities and uses them to interpret or classify data."
+  },
+  {
+    "id": 17,
+    "chapter": 2,
+    "question": "Which is the correct order of the typical pipeline?",
+    "options": [
+      "Collect data, extract features, preprocess, predict, learn/model, evaluate",
+      "Preprocess, collect data, learn/model, extract features, evaluate, predict",
+      "Collect data, preprocess, extract features, learn/model, predict, evaluate",
+      "Learn/model, collect data, predict, preprocess, extract features, evaluate"
+    ],
+    "answer": "C",
+    "explanation": "The typical order is collection, preprocessing, feature extraction, learning/modeling, prediction and evaluation."
+  },
+  {
+    "id": 18,
+    "chapter": 2,
+    "question": "Estimating tomorrow's temperature is an example of:",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Knowledge inference",
+      "Regression"
+    ],
+    "answer": "D",
+    "explanation": "Temperature is a numeric value, so this is regression."
+  },
+  {
+    "id": 19,
+    "chapter": 2,
+    "question": "Discovering customer segments without preassigned labels is an example of:",
+    "options": [
+      "Classification",
+      "Clustering",
+      "Regression",
+      "Verification"
+    ],
+    "answer": "B",
+    "explanation": "Grouping customers without supplied labels is clustering."
+  },
+  {
+    "id": 20,
+    "chapter": 2,
+    "question": "In supervised training, a label is:",
+    "options": [
+      "The correct target answer supplied during training",
+      "A measurable input used to make a prediction",
+      "A rule that maps inputs to outputs",
+      "A group discovered automatically by a method"
+    ],
+    "answer": "A",
+    "explanation": "A label is the target supplied during supervised training."
+  },
+  {
+    "id": 21,
+    "chapter": 2,
+    "question": "For an email spam filter, which is the best example of a FEATURE?",
+    "options": [
+      "The label 'spam'",
+      "The label 'not spam'",
+      "Word frequency in the message",
+      "The decision to move mail to a folder"
+    ],
+    "answer": "C",
+    "explanation": "Word frequency is an input measurement; spam/not spam is a target label."
+  },
+  {
+    "id": 22,
+    "chapter": 2,
+    "question": "Why should you avoid using information that is not available at prediction time?",
+    "options": [
+      "It makes the feature vector longer than allowed",
+      "The model would depend on inputs it will not have when it is actually used",
+      "It converts regression into clustering",
+      "It guarantees overfitting in every case"
+    ],
+    "answer": "B",
+    "explanation": "A model must not rely on inputs that will be unavailable during actual prediction."
+  },
+  {
+    "id": 23,
+    "chapter": 2,
+    "question": "Which pair correctly describes facts and rules?",
+    "options": [
+      "Facts describe what is known; rules describe relationships or what follows from facts",
+      "Facts are always probabilities; rules are always labels",
+      "Facts are learned from images; rules are only for text",
+      "Facts and rules are identical in logic"
+    ],
+    "answer": "A",
+    "explanation": "Facts describe known information; rules specify relationships or conclusions that follow."
+  },
+  {
+    "id": 24,
+    "chapter": 2,
+    "question": "The statement 'canary -> is-a -> bird' is an example of which representation?",
+    "options": [
+      "IF-THEN rule",
+      "Feature vector",
+      "Confusion matrix",
+      "Semantic network"
+    ],
+    "answer": "D",
+    "explanation": "A semantic network represents concepts and relationships, such as an is-a link."
+  },
+  {
+    "id": 25,
+    "chapter": 2,
+    "question": "'IF fever AND cough THEN consider respiratory infection' is an example of:",
+    "options": [
+      "An ontology",
+      "A cluster",
+      "A label",
+      "A rule"
+    ],
+    "answer": "D",
+    "explanation": "The IF–THEN statement explicitly specifies a rule."
+  },
+  {
+    "id": 26,
+    "chapter": 2,
+    "question": "What does inference do?",
+    "options": [
+      "Collects raw data from sensors",
+      "Derives conclusions that were not explicitly stored, using facts and rules",
+      "Removes noise from measurements",
+      "Splits data into training and test sets"
+    ],
+    "answer": "B",
+    "explanation": "Inference uses facts and rules to derive conclusions not explicitly stored."
+  },
+  {
+    "id": 27,
+    "chapter": 2,
+    "question": "Compared with learning from examples, knowledge-based reasoning:",
+    "options": [
+      "Can make reasoning steps traceable but depends on the quality of the encoded knowledge",
+      "Always handles noisy data better",
+      "Cannot use explicit rules",
+      "Always outputs probabilities"
+    ],
+    "answer": "A",
+    "explanation": "Knowledge-based reasoning can be traceable, but its quality depends on the encoded knowledge."
+  },
+  {
+    "id": 28,
+    "chapter": 2,
+    "question": "A task where one image may contain a person, a bicycle AND a traffic sign at the same time is:",
+    "options": [
+      "Multiclass classification",
+      "Binary classification",
+      "Multilabel classification",
+      "Regression"
+    ],
+    "answer": "C",
+    "explanation": "Multilabel classification allows several labels to apply simultaneously to one observation."
+  },
+  {
+    "id": 29,
+    "chapter": 2,
+    "question": "Predicting WHETHER a machine fails vs. predicting HOURS until failure are, respectively:",
+    "options": [
+      "Classification and regression",
+      "Regression and classification",
+      "Clustering and regression",
+      "Classification and clustering"
+    ],
+    "answer": "A",
+    "explanation": "Whether a machine fails is a categorical target; hours until failure is numerical."
+  },
+  {
+    "id": 30,
+    "chapter": 2,
+    "question": "In binary classification, the threshold choice should depend on:",
+    "options": [
+      "The number of slides in the lecture",
+      "The color of the plotted classes",
+      "Only the training set size",
+      "The cost of different types of errors"
+    ],
+    "answer": "D",
+    "explanation": "The decision threshold should account for the costs of different types of errors."
+  },
+  {
+    "id": 31,
+    "chapter": 2,
+    "question": "In biometrics, VERIFICATION asks:",
+    "options": [
+      "Which enrolled identity, if any, matches this sample?",
+      "Is this person the claimed identity?",
+      "How many clusters are in the population?",
+      "What numeric value should be predicted for this person?"
+    ],
+    "answer": "B",
+    "explanation": "Verification checks a claimed identity; identification searches among enrolled identities."
+  },
+  {
+    "id": 32,
+    "chapter": 2,
+    "question": "About the Iris dataset, which statement is correct?",
+    "options": [
+      "It has three measurements and four species",
+      "The species never overlap, so no errors occur",
+      "Each flower has four measurements and belongs to one of three species, which overlap in some measurements",
+      "It is an unlabeled dataset used only for clustering"
+    ],
+    "answer": "C",
+    "explanation": "Iris has four measurements and three species, with some overlap in measurements."
+  },
+  {
+    "id": 33,
+    "chapter": 2,
+    "question": "Which statement about clusters is correct?",
+    "options": [
+      "Clusters always match the classes a user expects",
+      "Clusters are groups produced by a method and are not guaranteed to be natural classes",
+      "Clusters require known labels during training",
+      "Clusters are the same as class labels"
+    ],
+    "answer": "B",
+    "explanation": "Clusters are method-dependent groups and need not correspond to expected natural classes."
+  },
+  {
+    "id": 34,
+    "chapter": 3,
+    "question": "In this course, learning is best described as:",
+    "options": [
+      "Adjusting a model using examples or feedback",
+      "Memorizing every training example unchanged",
+      "Writing the final rules by hand only",
+      "Removing all noise from the data"
+    ],
+    "answer": "A",
+    "explanation": "Learning adjusts a model using examples or feedback."
+  },
+  {
+    "id": 35,
+    "chapter": 3,
+    "question": "For the line y = ax + b, what does learning estimate?",
+    "options": [
+      "Only the input x",
+      "The test set labels",
+      "The parameters a and b from examples",
+      "The number of features"
+    ],
+    "answer": "C",
+    "explanation": "Learning estimates the slope a and intercept b using examples."
+  },
+  {
+    "id": 36,
+    "chapter": 3,
+    "question": "What does a loss (objective) function measure?",
+    "options": [
+      "How many examples are in the dataset",
+      "How many parameters the model has",
+      "How quickly data can be collected",
+      "How poorly a prediction matches its target"
+    ],
+    "answer": "D",
+    "explanation": "Loss measures how poorly predictions match their targets."
+  },
+  {
+    "id": 37,
+    "chapter": 3,
+    "question": "A very low training loss means:",
+    "options": [
+      "The model will generalize well",
+      "The test error must also be zero",
+      "The model is certainly not overfitting",
+      "It does not guarantee strong future performance"
+    ],
+    "answer": "D",
+    "explanation": "Low training loss alone does not guarantee good performance on future cases."
+  },
+  {
+    "id": 38,
+    "chapter": 3,
+    "question": "In supervised learning, the examples include:",
+    "options": [
+      "Only inputs, with no targets",
+      "Input-target pairs",
+      "Only clusters",
+      "Only test data"
+    ],
+    "answer": "B",
+    "explanation": "Supervised learning uses input-target pairs."
+  },
+  {
+    "id": 39,
+    "chapter": 3,
+    "question": "Which statement about unsupervised learning is correct?",
+    "options": [
+      "Its results require interpretation and validation",
+      "Its discovered patterns are automatically meaningful",
+      "It requires a target label for every example",
+      "It cannot find clusters or unusual points"
+    ],
+    "answer": "A",
+    "explanation": "Unsupervised results must be interpreted and validated; they are not automatically meaningful."
+  },
+  {
+    "id": 40,
+    "chapter": 3,
+    "question": "A setting that combines a small labeled set with many unlabeled cases is called:",
+    "options": [
+      "Fully supervised learning",
+      "Pure regression",
+      "Semi-supervised learning",
+      "Cross-validation"
+    ],
+    "answer": "C",
+    "explanation": "Semi-supervised learning combines a small labeled set with many unlabeled examples."
+  },
+  {
+    "id": 41,
+    "chapter": 3,
+    "question": "A model that is too simple, so training AND test performance are both poor, shows:",
+    "options": [
+      "Overfitting",
+      "Data leakage",
+      "Perfect generalization",
+      "Underfitting"
+    ],
+    "answer": "D",
+    "explanation": "Underfitting occurs when a model is too simple and performs poorly on training and test data."
+  },
+  {
+    "id": 42,
+    "chapter": 3,
+    "question": "A model with strong training performance but weak performance on unseen data shows:",
+    "options": [
+      "Overfitting",
+      "Underfitting",
+      "High bias only",
+      "Clustering"
+    ],
+    "answer": "A",
+    "explanation": "Overfitting means strong training performance but weak generalization."
+  },
+  {
+    "id": 43,
+    "chapter": 3,
+    "question": "Which of the following can help reduce overfitting?",
+    "options": [
+      "Using only the training set to judge the model",
+      "Regularization, validation, and more representative data",
+      "Making the model as flexible as possible",
+      "Removing the test set"
+    ],
+    "answer": "B",
+    "explanation": "Regularization, validation and representative data can help control overfitting."
+  },
+  {
+    "id": 44,
+    "chapter": 3,
+    "question": "In the bias-variance intuition, HIGH VARIANCE means:",
+    "options": [
+      "Model assumptions are too restrictive",
+      "The model never changes when data changes",
+      "Fitted results change greatly with the training sample",
+      "There is no noise in the data"
+    ],
+    "answer": "C",
+    "explanation": "High variance means fitted results are sensitive to changes in the training sample."
+  },
+  {
+    "id": 45,
+    "chapter": 3,
+    "question": "What is the main role of validation data?",
+    "options": [
+      "To fit the model's parameters",
+      "To provide the final, untouched assessment",
+      "To replace the training data",
+      "To compare designs and tune settings"
+    ],
+    "answer": "D",
+    "explanation": "Validation data is used to compare designs and tune settings."
+  },
+  {
+    "id": 46,
+    "chapter": 3,
+    "question": "What happens if you repeatedly tune your model against the test set?",
+    "options": [
+      "The test set becomes a better final assessment",
+      "The test set effectively becomes validation data",
+      "The model's bias is removed",
+      "The training set grows larger"
+    ],
+    "answer": "B",
+    "explanation": "Repeated test-set tuning turns the test set into a validation set, undermining its final assessment role."
+  },
+  {
+    "id": 47,
+    "chapter": 3,
+    "question": "In cross-validation:",
+    "options": [
+      "Each fold takes a turn as the held-out validation fold and results are averaged",
+      "The test set is used to train the model several times",
+      "Only one fold is ever used for training",
+      "Folds are never rotated"
+    ],
+    "answer": "A",
+    "explanation": "Each fold is held out for validation once; the results are averaged."
+  },
+  {
+    "id": 48,
+    "chapter": 3,
+    "question": "When observations are dependent (for example, time-ordered data), you should use:",
+    "options": [
+      "Completely random splits only",
+      "No validation at all",
+      "Grouped or time-aware splits",
+      "Duplicate observations in all folds"
+    ],
+    "answer": "C",
+    "explanation": "Grouped or time-aware splits respect dependence between observations."
+  },
+  {
+    "id": 49,
+    "chapter": 3,
+    "question": "Which is a recommended guideline about model complexity?",
+    "options": [
+      "Prefer the simplest model that meets the task's needs",
+      "Always choose the most complex model available",
+      "Choose complexity for appearance",
+      "Complexity never needs more data"
+    ],
+    "answer": "A",
+    "explanation": "Use the simplest model that adequately meets the task requirements."
+  },
+  {
+    "id": 50,
+    "chapter": 3,
+    "question": "On a learning curve, a widening gap between training and validation performance suggests:",
+    "options": [
+      "Underfitting",
+      "A perfect model",
+      "That validation data are unnecessary",
+      "Overfitting"
+    ],
+    "answer": "D",
+    "explanation": "A widening training–validation performance gap suggests overfitting."
+  },
+  {
+    "id": 51,
+    "chapter": 3,
+    "question": "Which is an example of data leakage?",
+    "options": [
+      "Fitting transformations on training data only",
+      "Preprocessing the data before splitting it into training and test sets",
+      "Keeping the test set separate until the end",
+      "Using only features available at prediction time"
+    ],
+    "answer": "B",
+    "explanation": "Fitting data-dependent preprocessing before splitting can leak information from the test set; fit transformations on training data only."
+  }
+]
+
